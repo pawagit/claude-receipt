@@ -23,6 +23,13 @@ test('cost components by hand: Opus 5.5 with its own cache-read rate, plus web s
   close(c.total, 4 + 20 + 13 + 0.2 + 10);
 });
 
+test('Opus 5.6 and Sonnet 5.6 are priced, with 0.05x cache reads', () => {
+  const all = { input: M, output: M, cacheRead: M };
+  close(costFor('k', bucket('claude-opus-5-6', '', all)).total, 4 + 20 + 0.2);
+  close(costFor('k', bucket('claude-opus-5-6', 'fast', all)).total, 8 + 40 + 0.4);
+  close(costFor('k', bucket('claude-sonnet-5-6', '', all)).total, 2 + 10 + 0.1);
+});
+
 test('fast and long-context tiers use their own rates', () => {
   close(costFor('k', bucket('claude-opus-4-8', 'fast', { output: M })).total, 50);
   close(costFor('k', bucket('claude-opus-5-5', 'fast', { input: M })).total, 8);

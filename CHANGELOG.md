@@ -3,8 +3,8 @@
 ## Unreleased
 
 **After updating:** run `node bin/receipt.js --rebuild --all` to re-price the
-receipts you already have — Claude Fable 5.2 sessions showed no price, and
-Claude Sonnet 5.5 cache reads were priced too high.
+receipts you already have — Claude Opus 5.6, Sonnet 5.6 and Fable 5.2 sessions
+showed no price, and Claude Sonnet 5.5 cache reads were priced too high.
 
 ### Fixed
 
@@ -13,6 +13,8 @@ Claude Sonnet 5.5 cache reads were priced too high.
 
 ### Added
 
+- Prices for Claude Opus 5.6 ($4 / $20 per MTok, fast mode $8 / $40) and Claude
+  Sonnet 5.6 ($2 / $10 per MTok), both with cache reads at 0.05x.
 - Prices for Claude Fable 5.2 and Claude Mythos 5.2 ($8 / $40 per MTok, cache
   reads at 0.025x, fast mode $16 / $80).
 
